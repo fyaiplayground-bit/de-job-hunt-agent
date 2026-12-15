@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-11-17 · **Phase:** Milestone 5: two applications sent (Sigma, Disney) and tracked on the dashboard's Applications tab (#57)
+**Last updated:** 2026-12-14 · **Phase:** Milestone 5: applying and tracking; FL travels and works with Codex for a while (handoff below, #64)
 
 Update this file at the end of every work session: what got done, what's next, what's blocked.
 
@@ -66,7 +66,17 @@ Update this file at the end of every work session: what got done, what's next, w
 
 ## Next action
 
-**FL, when ready:** the next job. Dry-run, build one or a few (about $0.2 each), approve, Claude fills the form, FL attaches the PDF and clicks Submit (#53). Sent so far: Sigma Computing (2026-11-16 #1), Disney Sr Data Engineer (2026-11-17 #2), Rhythm Energy on Wellfound (2026-11-18 #1; FL now has a Wellfound account). Batches are one per date, so the next build needs `--date 2026-11-19` or later; `build --only ID` builds just the job FL names (#60). Jobs at FL's current employer are never queued (queue rules v4, #61). Chime (Greenhouse, no account) is the next easy one.
+### Handoff (2026-12-14): FL travels and works with Codex
+
+Codex reads `AGENTS.md`, which points to `CLAUDE.md` for every rule and adds the machine notes Claude kept outside the repo (#64). Application details, interviews and private files: `private/HANDOFF.md` (not committed).
+
+- **State:** repo clean and pushed; daily runs ok every day the laptop was on (run 37 on 2026-12-14: 277 new jobs, 55 DE); 786 tests pass; pre-commit privacy hook on (#62).
+- **Applications** (`application_queue list`): Sigma applied 11-16 (no reply, over 21 days), Disney in interviews, Rhythm rejected, Bison passed. Status updates come from FL; record them with `track` (#57).
+- **Waiting on FL:** (1) resume headline without seniority words ("Data Engineer", not "Sr/Senior ..."): proposed 2026-12-01, not built; it changes the `resume-tailoring` skill (version bump) and adds a check in `agents/resume_checks.py`. (2) the clearance gap below. (3) 25 unlabeled review alarms (`pipeline.alarm_report`); none reach the LLM.
+- **Submitting while Claude Code's browser isn't there:** build and approve as usual; FL fills the form from the submit pack and submits; then mark it `applied` (AGENTS.md).
+- **Laptop off for more than 7 days:** the search window catches up at most 7 days, so some older freehire jobs are missed; nothing already stored is lost.
+
+**FL, when ready:** the next job. Dry-run, `build --only ID` for the job she names (about $0.2), she approves, the form is filled, she clicks Submit (#53, #60). Batches are one per date. Jobs at FL's current employer are never queued (queue rules v4, #61).
 
 **FL any time:** news on an application (screen, rejection, offer...): Claude records it with `application_queue track N --to STATUS --date BATCH` (#57); the dashboard's Applications tab shows where each stands.
 
@@ -82,7 +92,7 @@ Update this file at the end of every work session: what got done, what's next, w
 
 **Not built yet:** the outreach agent (DESIGN agents 3 and 7, skill `outreach-drafting` written, no module), and the submission flow FL wants automated as far as allowed (above). Both belong to Milestone 5 or after.
 
-**Also for FL:** (1) 100 jobs in scope on 11/05, 50 over the cap: FL kept the cap at 50 and said to look again once there was more volume. (2) 10 unlabeled review alarms (`pipeline.alarm_report`, `pipeline.labels add`); none reach the LLM.
+**Also for FL:** (1) 100 jobs in scope on 11/05, 50 over the cap: FL kept the cap at 50 and said to look again once there was more volume. (2) 25 unlabeled review alarms as of 2026-12-14 (`pipeline.alarm_report`, `pipeline.labels add`); none reach the LLM.
 
 **Laptop sleep:** a run that starts and then the laptop sleeps freezes until it wakes (run 14 started 11/11 19:08, finished 11/12 20:26, all ok). The scheduled task then counts as still running, so the next day's 9:30 start is skipped; the following run's search window catches up the missed days, so nothing is lost.
 
@@ -164,3 +174,4 @@ Standing facts: JD briefs run on Claude Haiku 5.5 (`JD_ANALYSIS_MODEL` in `.env`
 - 2026-11-22 — Runs 19 (11/20) and 20 (11/22) ok; no 11/18, 11/19 or 11/21 run (laptop off). Queue rules v4 with FL's OK (#61): never queue her current employer, read from the private profile. Employer names written into public docs on 11/16-17 removed; older commits still have them. 768 tests pass.
 - 2026-11-22 — Pre-commit privacy check with FL's OK (#62): name, employers, schools and contact details read from private/ block a commit or message; whole tree scanned clean. Rewriting older history is FL's call, not done. 786 tests pass.
 - 2026-11-23 — Application news recorded: Rhythm Energy rejected, Disney invited FL to an interview (a recruiter screen, FL confirmed). Public history rewritten and force-pushed with FL's OK (#63): no employer names in any commit; current files unchanged; 786 tests pass.
+- 2026-12-14 — Handoff for FL's trip (#64): `AGENTS.md` for Codex (rules stay in CLAUDE.md; machine notes and working style moved in from Claude's private memory), STATUS handoff block, private/HANDOFF.md. Daily runs ok through run 37.

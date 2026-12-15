@@ -326,6 +326,7 @@ PowerShell（Windows 自带）、Git Bash（装 Git 时附带）、Ubuntu/WSL（
 | 检查公开文件里有没有我的隐私 | 每次提交前自动检查（#62）。手动查所有文件：让 Claude 跑 `uv run python -m pipeline.privacy_check --all`。新克隆的仓库要先跑一次 `git config core.hooksPath .githooks` 才会自动检查 |
 | ⚠️ 千万别做 | `docker compose down -v`（`-v` 会删掉所有数据） |
 | 每次开工 | 跟 Claude 说"继续"，它会先读 `CLAUDE.md` 和 `STATUS.md` |
+| 用 Codex 代替 Claude（比如出差） | 在 Codex 里打开这个项目文件夹，说"继续"。Codex 会先读 `AGENTS.md`，再按里面说的读 `CLAUDE.md` 和 `STATUS.md`；私人的进展在 `private/HANDOFF.md`。Codex 没有 Claude 的浏览器，投递时表单由你自己填 |
 
 ---
 
